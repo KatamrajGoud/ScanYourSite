@@ -4,7 +4,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { UrlInputForm } from "@/components/url-input-form";
 import { ScanProgress } from "@/components/scan-progress";
-import { ScanResults } from "@/components/scan-results";
+import { EnhancedScanResults } from "@/components/enhanced-scan-results";
 import { ScanHistory } from "@/components/scan-history";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -77,7 +77,7 @@ export default function Dashboard() {
 
         {currentScan && currentScan.status === "completed" && (
           <div className="mb-12">
-            <ScanResults scan={currentScan} />
+            <EnhancedScanResults scan={currentScan} />
           </div>
         )}
 

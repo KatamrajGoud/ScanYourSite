@@ -2,8 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertScanSchema } from "@shared/schema";
-import { scanWebsite } from "./services/website-scanner";
-import { analyzeWithAI } from "./services/deepseek-ai";
+import { runComprehensiveScan } from "./services/comprehensive-scanner";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Create a new scan
@@ -12,8 +11,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const validatedData = insertScanSchema.parse(req.body);
       const scan = await storage.createScan(validatedData);
       
-      // Start scanning in background
-      scanWebsite(scan.id, scan.url);
+      // Start comprehensive scanning in background
+      runComprehensiveScan(scan.id, scan.url);
       
       res.json(scan);
     } catch (error) {

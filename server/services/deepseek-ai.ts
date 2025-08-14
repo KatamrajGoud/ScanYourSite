@@ -15,15 +15,15 @@ interface AIAnalysis {
   }>;
 }
 
-export async function analyzeWithAI(issues: any[]): Promise<AIAnalysis> {
+export async function analyzeWithAI(data: any): Promise<AIAnalysis> {
   const apiKey = process.env.DEEPSEEK_API_KEY || process.env.VITE_DEEPSEEK_API_KEY || "default_key";
   
   if (!apiKey || apiKey === "default_key") {
     console.warn("No DeepSeek API key provided, returning mock analysis");
-    return generateMockAnalysis(issues);
+    return generateMockAnalysis(Array.isArray(data) ? data : data.issues || []);
   }
 
-  const prompt = createAnalysisPrompt(issues);
+  const prompt = Array.isArray(data) ? createAnalysisPrompt(data) : createComprehensiveAnalysisPrompt(data);
 
   try {
     const response = await fetch("https://api.deepseek.com/v1/chat/completions", {
@@ -72,7 +72,7 @@ Return your analysis as a structured JSON object.`
 
   } catch (error) {
     console.error("DeepSeek AI analysis failed:", error);
-    return generateMockAnalysis(issues);
+    return generateMockAnalysis(Array.isArray(data) ? data : data.issues || []);
   }
 }
 
@@ -106,6 +106,63 @@ Return the analysis as a JSON object with the following structure:
       "cause": "Root cause description",
       "affectedIssues": ["Issue 1", "Issue 2"],
       "impact": "Impact description"
+    }
+  ]
+}`;
+}
+
+function createComprehensiveAnalysisPrompt(data: any): string {
+  return `Analyze this comprehensive website audit data and generate a detailed bug report:
+
+Website Analysis Summary:
+- Performance Score: ${data.summary?.performanceScore}/100
+- Accessibility Score: ${data.summary?.accessibilityScore}/100  
+- SEO Score: ${data.summary?.seoScore}/100
+- Total Issues: ${data.summary?.totalIssues}
+- Critical Issues: ${data.summary?.criticalIssues}
+
+Web Vitals:
+${JSON.stringify(data.webVitals, null, 2)}
+
+Issues Found:
+${JSON.stringify(data.issues, null, 2)}
+
+Page Errors:
+${JSON.stringify(data.pageErrors, null, 2)}
+
+Functionality Tests:
+${JSON.stringify(data.functionalityTests, null, 2)}
+
+Generate a comprehensive analysis with:
+1. Executive summary of critical problems
+2. Detailed bug explanations in plain English
+3. Step-by-step fix instructions with code examples
+4. Risk assessment and business impact
+5. Prioritized action plan with time estimates
+6. Root cause analysis linking related issues
+
+Return as JSON with the structure:
+{
+  "summary": "Executive summary highlighting critical issues",
+  "prioritizedFixes": [
+    {
+      "issue": "Issue title",
+      "explanation": "Plain English explanation of the problem",
+      "severity": "Critical|Major|Minor", 
+      "businessImpact": "How this affects users and business",
+      "steps": ["Detailed step 1", "Detailed step 2", ...],
+      "codeExample": "Working code solution",
+      "resources": ["Documentation links", "Best practice guides"],
+      "estimatedTime": "Time to fix",
+      "riskLevel": "High|Medium|Low"
+    }
+  ],
+  "rootCauses": [
+    {
+      "cause": "Underlying root cause",
+      "affectedIssues": ["Related issues"],
+      "impact": "Overall impact description",
+      "solution": "Comprehensive solution approach"
     }
   ]
 }`;

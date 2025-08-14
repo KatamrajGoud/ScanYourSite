@@ -2,9 +2,16 @@
 
 ## Overview
 
-SiteCrackr is a modern web application that provides AI-driven website analysis and reporting. Users can enter any website URL to receive comprehensive reports on bugs, performance issues, accessibility problems, and SEO concerns. The application runs automated audits using Lighthouse and broken link checking, then leverages DeepSeek AI to provide actionable fix recommendations in plain English with code examples.
+SiteCrackr is a comprehensive AI-powered website audit tool that performs deep website analysis using multiple testing methodologies. Users can enter any website URL to receive detailed bug reports with AI-generated fix recommendations. The application combines Lighthouse audits, Puppeteer/Playwright testing, broken link checking, accessibility scanning, and performance monitoring into a unified analysis platform.
 
-Key features include real-time scan progress tracking, detailed issue categorization with severity levels, AI-generated explanations and solutions, and historical scan tracking. The application is designed to be zero-cost and requires no login for basic functionality.
+Key features include:
+- **Comprehensive Testing**: Headless browser testing with Puppeteer and Playwright for UI/functionality validation
+- **AI Bug Reporting**: DeepSeek AI generates detailed bug reports with prioritized fixes and business impact analysis  
+- **Real-time Monitoring**: Live scan progress tracking with multi-stage analysis workflow
+- **Performance Analysis**: Web Vitals monitoring (FCP, LCP, CLS, TTFB, FID) with detailed recommendations
+- **Accessibility Auditing**: WCAG compliance checking with axe-core integration
+- **Error Detection**: JavaScript errors, 404 pages, server errors, and network failures
+- **Zero-cost Operation**: No login required for basic functionality with unlimited scans
 
 ## User Preferences
 
@@ -36,14 +43,20 @@ Preferred communication style: Simple, everyday language.
 - **Connection Management**: Connection pooling with @neondatabase/serverless
 
 ### Core Services
-- **Website Scanner Service**: 
-  - Lighthouse integration for performance, accessibility, and SEO audits
-  - Broken link detection using automated crawling
-  - Chrome automation via chrome-launcher for headless testing
-- **AI Analysis Service**:
-  - DeepSeek AI integration for intelligent issue analysis
-  - Structured prompt engineering for consistent output format
-  - Fallback to mock analysis when AI service unavailable
+- **Comprehensive Scanner Service**: 
+  - Multi-layered website analysis combining multiple testing tools
+  - Lighthouse integration for performance, accessibility, SEO, and best practices audits
+  - Puppeteer automation for JavaScript error detection and Web Vitals measurement
+  - Playwright integration for enhanced accessibility testing with axe-core
+  - Smart broken link detection with detailed error categorization
+  - Functionality testing (forms, links, mobile responsiveness, HTTPS validation)
+- **Enhanced AI Analysis Service**:
+  - DeepSeek AI integration with comprehensive bug report generation
+  - Executive summaries with business impact assessment
+  - Risk analysis and critical path identification  
+  - Prioritized fix recommendations with time estimates
+  - Root cause analysis linking related issues
+  - Structured prompt engineering for detailed technical guidance
 
 ### Real-time Features
 - **Scan Progress Tracking**: Polling-based updates every 2 seconds during active scans
