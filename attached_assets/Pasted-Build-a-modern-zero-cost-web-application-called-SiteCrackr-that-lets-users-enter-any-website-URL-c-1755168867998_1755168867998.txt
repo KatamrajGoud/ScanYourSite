@@ -1,0 +1,101 @@
+Build a modern, zero-cost web application called SiteCrackr that lets users enter any website URL, click "Test Run", and get a detailed, AI-driven report of bugs, performance issues, and accessibility problems, along with suggested fixes.
+
+Technical & Functional Requirements:
+
+Core Workflow:
+
+User enters a website URL in the frontend UI.
+
+Backend runs:
+
+Broken link scan (use open‑source broken-link-checker or equivalent).
+
+Performance, SEO & accessibility audit (run Lighthouse or similar headless audit).
+
+Gather all results in structured JSON format.
+
+Pass this JSON to DeepSeek AI to:
+
+Explain each issue in plain English.
+
+Provide prioritized, step-by-step fix instructions, including code snippets where relevant.
+
+Optionally group related issues and identify root causes.
+
+Features That Beat Existing Tools:
+
+No login required for basic scans.
+
+AI-generated “How to Fix” section for each bug.
+
+Export report as PDF (use react-pdf or pdfkit) with branding options.
+
+Historical tracking (save past reports per user if logged in).
+
+Compare runs to show improvement over time.
+
+Mobile-responsive UI with real‑time scan progress.
+
+Accessibility fixes referencing WCAG guidelines with relevant HTML/CSS changes.
+
+Community fix suggestions (crowd-vetted) as an advanced tab.
+
+Tech Stack:
+
+Frontend: Next.js + TailwindCSS + React Query.
+
+Backend/API: Next.js API Routes or Express server.
+
+Database: Neon (PostgreSQL) free tier, using Drizzle ORM.
+
+Auth (optional): NextAuth with GitHub/email provider.
+
+AI: DeepSeek API (DeepSeek-V3 for speed OR R1 for reasoning-heavy bug explanations).
+
+Deployment:
+
+Frontend/Backend → Vercel (free)
+
+DB → Neon or Railway (free)
+
+AI Integration Details:
+
+Create a system prompt for DeepSeek:
+
+text
+You are a world-class web QA expert. 
+You receive structured JSON containing audit results. 
+For each bug:
+  1. Explain the problem in plain English.
+  2. Rate the severity (Critical, Major, Minor).
+  3. Suggest prioritized fixes with code examples.
+  4. Link to relevant docs.
+Feed the JSON audit results to DeepSeek API and return the enriched report to the frontend.
+
+Zero-Cost Optimizations:
+
+Use asynchronous job queuing (so Lighthouse doesn’t block).
+
+Cache last scans to avoid repeated processing.
+
+Offload heavy AI calls to DeepSeek free tier strategically (batch analysis instead of per-issue).
+
+End Goal:
+
+Deliver a polished MVP users can access instantly and run unlimited basic scans for free.
+
+Make it visually modern, UX-friendly, and faster/more actionable than existing free tools like GTmetrix, PageSpeed Insights, and basic broken link checkers.
+
+Your task:
+
+Generate complete project folder structure.
+
+Provide starter code files for frontend, backend APIs, and DB schema.
+
+Include the DeepSeek API integration code.
+
+Ensure environment variables (DATABASE_URL, DEEPSEEK_API_KEY) are read from .env.
+
+Write deployment instructions for Vercel + Neon.
+
+Suggest improvements if any.
