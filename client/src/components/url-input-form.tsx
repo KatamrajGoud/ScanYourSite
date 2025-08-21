@@ -15,8 +15,10 @@ export function UrlInputForm({ onScanStart }: UrlInputFormProps) {
 
   const createScanMutation = useMutation({
     mutationFn: async (url: string) => {
-      const response = await apiRequest("POST", "/api/scans", { url });
-      return response.json();
+      return apiRequest("/api/scans", {
+        method: "POST",
+        body: JSON.stringify({ url }),
+      });
     },
     onSuccess: (data) => {
       toast({
@@ -68,50 +70,47 @@ export function UrlInputForm({ onScanStart }: UrlInputFormProps) {
   };
 
   return (
-    <div className="text-center mb-12">
-      <h2 className="text-4xl font-bold text-slate-900 mb-4">
-        AI-Powered Website Analysis
-      </h2>
-      <p className="text-xl text-slate-600 mb-8 max-w-3xl mx-auto">
-        Get detailed reports on bugs, performance issues, and accessibility problems with AI-driven fix recommendations
-      </p>
-      
-      <form onSubmit={handleSubmit} className="max-w-2xl mx-auto">
-        <div className="flex flex-col sm:flex-row gap-4">
-          <div className="flex-1">
-            <Input
-              type="url"
-              placeholder="Enter website URL (e.g., https://example.com)"
-              value={url}
-              onChange={(e) => setUrl(e.target.value)}
-              className="w-full px-4 py-3 text-lg"
-              disabled={createScanMutation.isPending}
-            />
-          </div>
-          <Button
-            type="submit"
-            size="lg"
-            className="bg-blue-600 text-white px-8 py-3 hover:bg-blue-700 font-semibold text-lg shadow-lg hover:shadow-xl"
+    <div className="w-full">
+      <form onSubmit={handleSubmit} className="space-y-6">
+        <div className="relative">
+          <Input
+            type="url"
+            placeholder="Enter your website URL (e.g., example.com)"
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            className="h-16 px-6 text-lg bg-white/90 backdrop-blur border-2 border-slate-200 rounded-2xl swiss-shadow focus:border-blue-400 focus:swiss-shadow-lg transition-all duration-200 placeholder:text-slate-400"
             disabled={createScanMutation.isPending}
-          >
-            {createScanMutation.isPending ? (
-              <>
-                <i className="fas fa-spinner animate-spin mr-2"></i>
-                Starting...
-              </>
-            ) : (
-              <>
-                <i className="fas fa-play mr-2"></i>
-                Test Run
-              </>
-            )}
-          </Button>
+            required
+          />
+          <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none">
+            <i className="fas fa-globe text-slate-400 text-lg"></i>
+          </div>
         </div>
-        <p className="text-sm text-slate-500 mt-3">
-          <i className="fas fa-shield-alt mr-1"></i>
-          No registration required • Free unlimited basic scans
-        </p>
+
+        <Button 
+          type="submit" 
+          disabled={createScanMutation.isPending}
+          className="w-full h-16 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white text-lg font-semibold rounded-2xl swiss-shadow-lg hover:swiss-shadow-xl transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]"
+        >
+          {createScanMutation.isPending ? (
+            <>
+              <div className="animate-pulse-soft mr-3">
+                <i className="fas fa-cog fa-spin text-xl"></i>
+              </div>
+              Running Analysis...
+            </>
+          ) : (
+            <>
+              <i className="fas fa-play mr-3 text-xl"></i>
+              Test Run
+            </>
+          )}
+        </Button>
       </form>
+
+      <p className="text-center text-slate-500 mt-6 font-light">
+        Comprehensive AI-powered analysis including performance, accessibility, SEO, and bug detection
+      </p>
     </div>
   );
 }
