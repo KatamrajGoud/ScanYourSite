@@ -1,0 +1,704 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiteCrackr - AI-Powered Website Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        critical: '#dc2626',
+                        major: '#ea580c', 
+                        minor: '#ca8a04',
+                        success: '#16a34a',
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 font-sans">
+    <!-- @COMPONENT: Header [navigation and branding] -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-chart-line text-white text-sm"></i>
+                    </div>
+                    <h1 class="text-xl font-bold text-slate-900">SiteCrackr</h1>
+                    <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2 py-1 rounded">BETA</span>
+                </div>
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="#" class="text-slate-600 hover:text-slate-900 transition-colors">Dashboard</a>
+                    <a href="#" class="text-slate-600 hover:text-slate-900 transition-colors">History</a>
+                    <a href="#" class="text-slate-600 hover:text-slate-900 transition-colors">Docs</a>
+                    <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                        <i class="fab fa-github mr-2"></i>Sign In
+                    </button>
+                </nav>
+                <button class="md:hidden p-2">
+                    <i class="fas fa-bars text-slate-600"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- @COMPONENT: HeroSection [main URL input and branding] -->
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-slate-900 mb-4">
+                AI-Powered Website Analysis
+            </h2>
+            <p class="text-xl text-slate-600 mb-8 max-w-3xl mx-auto">
+                Get detailed reports on bugs, performance issues, and accessibility problems with AI-driven fix recommendations
+            </p>
+            
+            <!-- URL Input Form -->
+            <div class="max-w-2xl mx-auto">
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <div class="flex-1">
+                        <input 
+                            type="url" 
+                            placeholder="Enter website URL (e.g., https://example.com)"
+                            class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-lg"
+                            data-bind="url"
+                            data-mock="true"
+                        />
+                    </div>
+                    <button 
+                        class="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-all duration-200 font-semibold text-lg shadow-lg hover:shadow-xl"
+                        data-event="click:startAnalysis"
+                        data-implementation="Should validate URL and start analysis process"
+                    >
+                        <i class="fas fa-play mr-2"></i>Test Run
+                    </button>
+                </div>
+                <p class="text-sm text-slate-500 mt-3">
+                    <i class="fas fa-shield-alt mr-1"></i>
+                    No registration required • Free unlimited basic scans
+                </p>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: HeroSection -->
+
+        <!-- @COMPONENT: StatsOverview [quick stats and features] -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-search text-blue-600 text-xl"></i>
+                    </div>
+                    <span class="text-3xl font-bold text-slate-900" data-bind="totalScans" data-mock="true">2,847</span>
+                </div>
+                <h3 class="font-semibold text-slate-900 mb-1">Sites Analyzed</h3>
+                <p class="text-slate-600 text-sm">Comprehensive audits completed</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="w-12 h-12 bg-success/10 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-bug text-success text-xl"></i>
+                    </div>
+                    <span class="text-3xl font-bold text-slate-900" data-bind="issuesFound" data-mock="true">18,394</span>
+                </div>
+                <h3 class="font-semibold text-slate-900 mb-1">Issues Detected</h3>
+                <p class="text-slate-600 text-sm">With AI-powered fix suggestions</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-download text-purple-600 text-xl"></i>
+                    </div>
+                    <span class="text-3xl font-bold text-slate-900" data-bind="reportsGenerated" data-mock="true">1,629</span>
+                </div>
+                <h3 class="font-semibold text-slate-900 mb-1">PDF Reports</h3>
+                <p class="text-slate-600 text-sm">Professional reports exported</p>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: StatsOverview -->
+
+        <!-- @COMPONENT: AnalysisProgress [shown during scan] -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-8 mb-8" id="progress-section" style="display: none;">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-cog animate-spin text-blue-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-slate-900 mb-2">Analyzing Website</h3>
+                <p class="text-slate-600" data-bind="currentUrl" data-mock="true">https://example.com</p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto space-y-4">
+                <!-- @MAP: analysisSteps.map(step => ( -->
+                <div class="flex items-center space-x-4">
+                    <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-check text-white text-sm"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-medium text-slate-900" data-mock="true">Broken Link Detection</span>
+                            <span class="text-sm text-slate-500" data-mock="true">Completed</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2">
+                            <div class="bg-blue-600 h-2 rounded-full w-full"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0 animate-pulse">
+                        <i class="fas fa-cog animate-spin text-white text-sm"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-medium text-slate-900" data-mock="true">Performance Audit</span>
+                            <span class="text-sm text-slate-500" data-mock="true">In Progress...</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2">
+                            <div class="bg-blue-600 h-2 rounded-full w-3/4 transition-all duration-300"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="w-8 h-8 bg-slate-200 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-circle text-slate-400 text-sm"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-medium text-slate-500" data-mock="true">Accessibility Check</span>
+                            <span class="text-sm text-slate-400" data-mock="true">Pending</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2">
+                            <div class="bg-slate-300 h-2 rounded-full w-0"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="w-8 h-8 bg-slate-200 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-robot text-slate-400 text-sm"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-medium text-slate-500" data-mock="true">AI Analysis</span>
+                            <span class="text-sm text-slate-400" data-mock="true">Pending</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2">
+                            <div class="bg-slate-300 h-2 rounded-full w-0"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+            
+            <div class="text-center mt-6">
+                <p class="text-sm text-slate-500">
+                    <i class="fas fa-clock mr-1"></i>
+                    Estimated time: 30-60 seconds
+                </p>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: AnalysisProgress -->
+
+        <!-- @COMPONENT: AnalysisResults [main results display] -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+            <!-- Results Header -->
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 border-b border-slate-200">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-2">Analysis Results</h3>
+                        <div class="flex items-center space-x-4 text-sm text-slate-600">
+                            <span data-bind="scanDate" data-mock="true">
+                                <i class="fas fa-calendar mr-1"></i>
+                                Dec 15, 2024 at 2:47 PM
+                            </span>
+                            <span data-bind="scanDuration" data-mock="true">
+                                <i class="fas fa-clock mr-1"></i>
+                                Completed in 42s
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3 mt-4 lg:mt-0">
+                        <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-download mr-2"></i>Export PDF
+                        </button>
+                        <button class="border border-slate-300 text-slate-700 px-4 py-2 rounded-lg hover:bg-slate-50 transition-colors">
+                            <i class="fas fa-share mr-2"></i>Share
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Quick Score Overview -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-success" data-bind="performanceScore" data-mock="true">87</div>
+                        <div class="text-sm text-slate-600">Performance</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-major" data-bind="accessibilityScore" data-mock="true">73</div>
+                        <div class="text-sm text-slate-600">Accessibility</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-success" data-bind="seoScore" data-mock="true">91</div>
+                        <div class="text-sm text-slate-600">SEO</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-critical" data-bind="brokenLinks" data-mock="true">4</div>
+                        <div class="text-sm text-slate-600">Broken Links</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabbed Results Interface -->
+            <div class="border-b border-slate-200">
+                <nav class="flex space-x-8 px-6">
+                    <button class="py-4 px-2 border-b-2 border-blue-600 text-blue-600 font-medium">
+                        Overview
+                    </button>
+                    <button class="py-4 px-2 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-medium">
+                        Performance
+                    </button>
+                    <button class="py-4 px-2 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-medium">
+                        Accessibility
+                    </button>
+                    <button class="py-4 px-2 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-medium">
+                        SEO
+                    </button>
+                    <button class="py-4 px-2 border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-medium">
+                        Broken Links
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Results Content -->
+            <div class="p-6">
+                <!-- Critical Issues Section -->
+                <div class="mb-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-lg font-semibold text-slate-900 flex items-center">
+                            <div class="w-3 h-3 bg-critical rounded-full mr-3"></div>
+                            Critical Issues
+                            <span class="ml-2 bg-critical/10 text-critical text-sm font-medium px-2 py-1 rounded" data-bind="criticalCount" data-mock="true">2</span>
+                        </h4>
+                        <button class="text-blue-600 hover:text-blue-700 text-sm font-medium">
+                            Expand All
+                        </button>
+                    </div>
+                    
+                    <!-- @MAP: criticalIssues.map(issue => ( -->
+                    <div class="border border-red-200 rounded-lg p-6 mb-4 bg-red-50/50">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-6 h-6 bg-critical rounded-full flex items-center justify-center mt-0.5">
+                                    <i class="fas fa-exclamation text-white text-xs"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-slate-900 mb-1" data-mock="true">
+                                        Largest Contentful Paint (LCP) Issue
+                                    </h5>
+                                    <p class="text-slate-600 text-sm mb-3" data-mock="true">
+                                        Your largest contentful paint time is 4.2s, which significantly impacts user experience. Google recommends keeping LCP under 2.5s for good performance.
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="bg-critical text-white text-xs font-medium px-2 py-1 rounded" data-mock="true">
+                                Critical
+                            </span>
+                        </div>
+                        
+                        <div class="bg-white border border-red-200 rounded-lg p-4 mb-4">
+                            <h6 class="font-medium text-slate-900 mb-2">
+                                <i class="fas fa-robot text-blue-600 mr-2"></i>
+                                AI-Powered Fix Recommendation
+                            </h6>
+                            <div class="text-sm text-slate-700 space-y-2" data-mock="true">
+                                <p><strong>Root Cause:</strong> Large unoptimized hero image (2.1MB) blocking render path.</p>
+                                <p><strong>Priority Fix:</strong></p>
+                                <ol class="list-decimal list-inside space-y-1 ml-4">
+                                    <li>Optimize hero image: Use WebP format and responsive images</li>
+                                    <li>Implement lazy loading for below-fold images</li>
+                                    <li>Add proper image dimensions to prevent layout shift</li>
+                                </ol>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4 text-sm text-slate-500">
+                                <span><i class="fas fa-chart-line mr-1"></i>Impact: High</span>
+                                <span><i class="fas fa-clock mr-1"></i>Fix Time: 15 min</span>
+                            </div>
+                            <button class="text-blue-600 hover:text-blue-700 text-sm font-medium">
+                                <i class="fas fa-code mr-1"></i>View Code Fix
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="border border-red-200 rounded-lg p-6 bg-red-50/50">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-6 h-6 bg-critical rounded-full flex items-center justify-center mt-0.5">
+                                    <i class="fas fa-universal-access text-white text-xs"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-slate-900 mb-1" data-mock="true">
+                                        Missing Alt Text on Images
+                                    </h5>
+                                    <p class="text-slate-600 text-sm mb-3" data-mock="true">
+                                        Found 8 images without alternative text, violating WCAG 2.1 Level A guidelines and blocking screen reader accessibility.
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="bg-critical text-white text-xs font-medium px-2 py-1 rounded" data-mock="true">
+                                Critical
+                            </span>
+                        </div>
+                        
+                        <div class="bg-white border border-red-200 rounded-lg p-4 mb-4">
+                            <h6 class="font-medium text-slate-900 mb-2">
+                                <i class="fas fa-robot text-blue-600 mr-2"></i>
+                                AI-Powered Fix Recommendation
+                            </h6>
+                            <div class="text-sm text-slate-700 space-y-2" data-mock="true">
+                                <p><strong>WCAG Compliance:</strong> Violates Success Criterion 1.1.1 (Level A)</p>
+                                <p><strong>Quick Fix:</strong> Add descriptive alt attributes to all content images:</p>
+                                <div class="bg-slate-100 rounded p-3 mt-2 font-mono text-xs">
+                                    &lt;img src="hero.jpg" alt="<span class="text-blue-600">Modern office workspace with natural lighting</span>"&gt;
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4 text-sm text-slate-500">
+                                <span><i class="fas fa-universal-access mr-1"></i>WCAG: Level A</span>
+                                <span><i class="fas fa-clock mr-1"></i>Fix Time: 5 min</span>
+                            </div>
+                            <button class="text-blue-600 hover:text-blue-700 text-sm font-medium">
+                                <i class="fas fa-list mr-1"></i>View All Images
+                            </button>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+
+                <!-- Major Issues Section -->
+                <div class="mb-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-lg font-semibold text-slate-900 flex items-center">
+                            <div class="w-3 h-3 bg-major rounded-full mr-3"></div>
+                            Major Issues
+                            <span class="ml-2 bg-major/10 text-major text-sm font-medium px-2 py-1 rounded" data-bind="majorCount" data-mock="true">5</span>
+                        </h4>
+                        <button class="text-blue-600 hover:text-blue-700 text-sm font-medium">
+                            Show All
+                        </button>
+                    </div>
+                    
+                    <!-- Collapsed Major Issues Preview -->
+                    <div class="space-y-3">
+                        <div class="border border-orange-200 rounded-lg p-4 bg-orange-50/50 cursor-pointer hover:bg-orange-50 transition-colors">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-5 h-5 bg-major rounded-full flex items-center justify-center">
+                                        <i class="fas fa-compress-arrows-alt text-white text-xs"></i>
+                                    </div>
+                                    <span class="font-medium text-slate-900" data-mock="true">Cumulative Layout Shift (CLS)</span>
+                                    <span class="bg-major text-white text-xs font-medium px-2 py-1 rounded" data-mock="true">Major</span>
+                                </div>
+                                <i class="fas fa-chevron-down text-slate-400"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="border border-orange-200 rounded-lg p-4 bg-orange-50/50 cursor-pointer hover:bg-orange-50 transition-colors">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-5 h-5 bg-major rounded-full flex items-center justify-center">
+                                        <i class="fas fa-mobile-alt text-white text-xs"></i>
+                                    </div>
+                                    <span class="font-medium text-slate-900" data-mock="true">Mobile Usability Issues</span>
+                                    <span class="bg-major text-white text-xs font-medium px-2 py-1 rounded" data-mock="true">Major</span>
+                                </div>
+                                <i class="fas fa-chevron-down text-slate-400"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center py-3">
+                            <button class="text-blue-600 hover:text-blue-700 text-sm font-medium">
+                                View 3 more major issues
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Minor Issues Section -->
+                <div class="mb-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-lg font-semibold text-slate-900 flex items-center">
+                            <div class="w-3 h-3 bg-minor rounded-full mr-3"></div>
+                            Minor Issues
+                            <span class="ml-2 bg-minor/10 text-minor text-sm font-medium px-2 py-1 rounded" data-bind="minorCount" data-mock="true">12</span>
+                        </h4>
+                        <button class="text-slate-500 hover:text-slate-700 text-sm">
+                            <i class="fas fa-eye-slash mr-1"></i>Hide Minor
+                        </button>
+                    </div>
+                    
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                        <p class="text-sm text-slate-600 text-center">
+                            <i class="fas fa-info-circle text-minor mr-2"></i>
+                            12 minor optimization opportunities detected. These issues don't significantly impact user experience but can improve overall site quality.
+                            <button class="text-blue-600 hover:text-blue-700 ml-1 font-medium">View Details</button>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Passed Checks Section -->
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-lg font-semibold text-slate-900 flex items-center">
+                            <div class="w-3 h-3 bg-success rounded-full mr-3"></div>
+                            Passed Checks
+                            <span class="ml-2 bg-success/10 text-success text-sm font-medium px-2 py-1 rounded" data-bind="passedCount" data-mock="true">34</span>
+                        </h4>
+                        <button class="text-slate-500 hover:text-slate-700 text-sm">
+                            <i class="fas fa-eye mr-1"></i>Show Passed
+                        </button>
+                    </div>
+                    
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                        <p class="text-sm text-slate-600 text-center">
+                            <i class="fas fa-check-circle text-success mr-2"></i>
+                            Great job! Your site passes 34 important checks including HTTPS usage, meta descriptions, and core web vitals.
+                            <button class="text-blue-600 hover:text-blue-700 ml-1 font-medium">View All</button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: AnalysisResults -->
+
+        <!-- @COMPONENT: HistorySection [recent scans] -->
+        <div class="mt-12">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-semibold text-slate-900">Recent Scans</h3>
+                <button class="text-blue-600 hover:text-blue-700 font-medium">
+                    View All History
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- @MAP: recentScans.map(scan => ( -->
+                <div class="bg-white rounded-lg border border-slate-200 p-6 hover:shadow-md transition-shadow">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h4 class="font-medium text-slate-900 mb-1" data-bind="scan.url" data-mock="true">
+                                example.com
+                            </h4>
+                            <p class="text-sm text-slate-500" data-bind="scan.date" data-mock="true">
+                                Dec 14, 2024 • 2:15 PM
+                            </p>
+                        </div>
+                        <button class="text-slate-400 hover:text-slate-600">
+                            <i class="fas fa-ellipsis-h"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="grid grid-cols-4 gap-4 mb-4">
+                        <div class="text-center">
+                            <div class="text-lg font-semibold text-success" data-bind="scan.performance" data-mock="true">89</div>
+                            <div class="text-xs text-slate-500">Perf</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-lg font-semibold text-major" data-bind="scan.accessibility" data-mock="true">76</div>
+                            <div class="text-xs text-slate-500">A11y</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-lg font-semibold text-success" data-bind="scan.seo" data-mock="true">94</div>
+                            <div class="text-xs text-slate-500">SEO</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-lg font-semibold text-critical" data-bind="scan.issues" data-mock="true">7</div>
+                            <div class="text-xs text-slate-500">Issues</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-slate-500">
+                            <i class="fas fa-clock mr-1"></i>
+                            <span data-bind="scan.duration" data-mock="true">38s</span>
+                        </span>
+                        <button class="text-blue-600 hover:text-blue-700 text-sm font-medium">
+                            View Report
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg border border-slate-200 p-6 hover:shadow-md transition-shadow">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h4 class="font-medium text-slate-900 mb-1" data-bind="scan.url" data-mock="true">
+                                mystore.shopify.com
+                            </h4>
+                            <p class="text-sm text-slate-500" data-bind="scan.date" data-mock="true">
+                                Dec 13, 2024 • 4:42 PM
+                            </p>
+                        </div>
+                        <button class="text-slate-400 hover:text-slate-600">
+                            <i class="fas fa-ellipsis-h"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="grid grid-cols-4 gap-4 mb-4">
+                        <div class="text-center">
+                            <div class="text-lg font-semibold text-minor" data-bind="scan.performance" data-mock="true">65</div>
+                            <div class="text-xs text-slate-500">Perf</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-lg font-semibold text-success" data-bind="scan.accessibility" data-mock="true">88</div>
+                            <div class="text-xs text-slate-500">A11y</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-lg font-semibold text-success" data-bind="scan.seo" data-mock="true">91</div>
+                            <div class="text-xs text-slate-500">SEO</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-lg font-semibold text-major" data-bind="scan.issues" data-mock="true">12</div>
+                            <div class="text-xs text-slate-500">Issues</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-slate-500">
+                            <i class="fas fa-clock mr-1"></i>
+                            <span data-bind="scan.duration" data-mock="true">52s</span>
+                        </span>
+                        <button class="text-blue-600 hover:text-blue-700 text-sm font-medium">
+                            View Report
+                        </button>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+        </div>
+        <!-- @END_COMPONENT: HistorySection -->
+    </main>
+
+    <!-- @COMPONENT: Footer [links and branding] -->
+    <footer class="bg-white border-t border-slate-200 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-chart-line text-white text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold text-slate-900">SiteCrackr</span>
+                    </div>
+                    <p class="text-slate-600 text-sm">
+                        AI-powered website analysis tool for developers and business owners.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-slate-900 mb-3">Product</h4>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li><a href="#" class="hover:text-slate-900">Features</a></li>
+                        <li><a href="#" class="hover:text-slate-900">Pricing</a></li>
+                        <li><a href="#" class="hover:text-slate-900">API Docs</a></li>
+                        <li><a href="#" class="hover:text-slate-900">Changelog</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-slate-900 mb-3">Support</h4>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li><a href="#" class="hover:text-slate-900">Help Center</a></li>
+                        <li><a href="#" class="hover:text-slate-900">Contact</a></li>
+                        <li><a href="#" class="hover:text-slate-900">Bug Reports</a></li>
+                        <li><a href="#" class="hover:text-slate-900">Status</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-slate-900 mb-3">Legal</h4>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li><a href="#" class="hover:text-slate-900">Privacy</a></li>
+                        <li><a href="#" class="hover:text-slate-900">Terms</a></li>
+                        <li><a href="#" class="hover:text-slate-900">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-200 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-slate-500 text-sm">
+                    © 2024 SiteCrackr. Built with DeepSeek AI.
+                </p>
+                <div class="flex items-center space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="text-slate-400 hover:text-slate-600">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-slate-400 hover:text-slate-600">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="text-slate-400 hover:text-slate-600">
+                        <i class="fab fa-discord"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        (function() {
+            // Demo interaction for progress visualization
+            const progressSection = document.getElementById('progress-section');
+            
+            // Simulate analysis progress
+            function simulateAnalysis() {
+                if (progressSection) {
+                    progressSection.style.display = 'block';
+                    
+                    // TODO: Replace with actual WebSocket or polling implementation
+                    // for real-time progress updates from backend
+                }
+            }
+            
+            // Form validation helpers
+            function validateURL(url) {
+                // TODO: Implement comprehensive URL validation
+                const pattern = /^https?:\/\/.+/;
+                return pattern.test(url);
+            }
+            
+            // Export functionality placeholder
+            function exportToPDF() {
+                // TODO: Implement PDF generation using react-pdf or similar
+                console.log('PDF export functionality to be implemented');
+            }
+            
+            // History management
+            function loadScanHistory() {
+                // TODO: Load scan history from backend API
+                // Handle pagination, filtering, and sorting
+            }
+            
+            // Real-time updates
+            function setupWebSocket() {
+                // TODO: Implement WebSocket connection for real-time scan updates
+                // Handle connection lifecycle and error states
+            }
+        })();
+    </script>
+</body>
+</html>
